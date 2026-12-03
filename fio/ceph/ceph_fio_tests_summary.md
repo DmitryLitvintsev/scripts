@@ -22,7 +22,7 @@ line and saturation a bend.
   reads), capping the pool at **~5.6-5.9 GiB/s for writes and ~6.7 GiB/s for
   4 MiB reads (~50-57 Gbit/s)** for all clients together. The client's own
   100 GbE path was verified at ~98 Gbit/s.
-- **A 200 Gbit/s aggregate goal can't be met** with this network: the
+- **A 100 Gbit/s aggregate goal can't be met** with this network: the
   theoretical maximum is ~56 Gbit/s for writes and ~64 Gbit/s for reads (see
   below for how these are obtained).
 - **Under heavy load, latency tails reach seconds,** with isolated stalls of
