@@ -1,0 +1,42 @@
+[
+    {
+        "threads": 1,
+        "iops": 851.035816,
+        "bandwidth_mib": 3.32421875
+    },
+    {
+        "threads": 2,
+        "iops": 1880.609949,
+        "bandwidth_mib": 7.345703125
+    },
+    {
+        "threads": 4,
+        "iops": 3146.837764,
+        "bandwidth_mib": 12.2919921875
+    },
+    {
+        "threads": 8,
+        "iops": 4870.452327,
+        "bandwidth_mib": 19.0244140625
+    },
+    {
+        "threads": 16,
+        "iops": 7981.828821,
+        "bandwidth_mib": 31.1787109375
+    },
+    {
+        "threads": 32,
+        "iops": 8630.205386,
+        "bandwidth_mib": 33.7109375
+    },
+    {
+        "threads": 64,
+        "iops": 11445.901004,
+        "bandwidth_mib": 44.7099609375
+    },
+    {
+        "threads": 128,
+        "iops": 13640.455405,
+        "bandwidth_mib": 53.2822265625
+    }
+]

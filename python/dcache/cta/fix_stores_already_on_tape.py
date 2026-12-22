@@ -86,6 +86,7 @@ def execute_command(cmd: str) -> int:
 def kinit() -> None:
     """Create Kerberos ticket for admin shell access."""
     cmd = f"/usr/bin/kinit -k host/{HOSTNAME}"
+    print(cmd)
     if execute_command(cmd) != 0:
         logger.error(f"Failed to initialize Kerberos ticket {cmd}")
         sys.exit(1)
@@ -680,6 +681,7 @@ def main() -> None:
     kinit_worker = KinitWorker()
     kinit_worker.start()
 
+
     try:
         # Get initial SSH connection
         ssh = get_shell(
@@ -688,26 +690,27 @@ def main() -> None:
             config["admin"].get("user", SSH_USER)
         )
 
-        # Get all stores
-        all_stores = execute_admin_command(ssh, "\\s r*,w* st ls")
-        pnfsids = []
-
-        # Parse store information
-        for line in all_stores:
-            if not line:
-                continue
-            parts = line.strip().split()
-            if len(parts) < 2:
-                continue
-            pnfsid = parts[-2]
-            if PNFSID_PATTERN.match(pnfsid):
-                storage_class = parts[-1].strip("'")
-                if pnfsid_set:
-                    if pnfsid in pnfsid_set:
-                        pnfsids.append((pnfsid, storage_class))
-                else:
-                    pnfsids.append((pnfsid, storage_class))
-
+#        # Get all stores
+#        all_stores = execute_admin_command(ssh, "\\s r*,w* st ls")
+#        pnfsids = []
+#
+#        # Parse store information
+#        for line in all_stores:
+#            if not line:
+#                continue
+#            parts = line.strip().split()
+#            if len(parts) < 2:
+#                continue
+#            pnfsid = parts[-2]
+#            if PNFSID_PATTERN.match(pnfsid):
+#                storage_class = parts[-1].strip("'")
+#                if pnfsid_set:
+#                    if pnfsid in pnfsid_set:
+#                        pnfsids.append((pnfsid, storage_class))
+#                else:
+#                    pnfsids.append((pnfsid, storage_class))
+#
+        pnfsids = pnfsid_set
         logger.info("Found %d stores to process", len(pnfsids))
         ssh.close()
 
