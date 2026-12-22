@@ -132,7 +132,6 @@ same battery used for Ceph:
 
 - a shared test file several times larger than the storage nodes' combined
   RAM;
-- caches dropped on every storage node before each scan;
 - warm-up excluded, three repeats per point in shuffled order, and the
   repeats checked for warming trends.
 
